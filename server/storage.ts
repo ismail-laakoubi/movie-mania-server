@@ -1,38 +1,46 @@
-import { type User, type InsertUser } from "@shared/schema";
-import { randomUUID } from "crypto";
-
-// modify the interface with any CRUD methods
-// you might need
+import { users, movies, type User, type InsertUser, type Movie, type InsertMovie } from "@shared/schema";
+import { db } from "./db";
+import { eq } from "drizzle-orm";
 
 export interface IStorage {
-  getUser(id: string): Promise<User | undefined>;
+  getUser(id: number): Promise<User | undefined>;
   getUserByUsername(username: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
+  
+  getMovies(): Promise<Movie[]>;
+  getMovie(id: number): Promise<Movie | undefined>;
+  createMovie(movie: InsertMovie): Promise<Movie>;
 }
 
-export class MemStorage implements IStorage {
-  private users: Map<string, User>;
-
-  constructor() {
-    this.users = new Map();
-  }
-
-  async getUser(id: string): Promise<User | undefined> {
-    return this.users.get(id);
+export class DatabaseStorage implements IStorage {
+  async getUser(id: number): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.id, id));
+    return user;
   }
 
   async getUserByUsername(username: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(
-      (user) => user.username === username,
-    );
+    const [user] = await db.select().from(users).where(eq(users.username, username));
+    return user;
   }
 
   async createUser(insertUser: InsertUser): Promise<User> {
-    const id = randomUUID();
-    const user: User = { ...insertUser, id };
-    this.users.set(id, user);
+    const [user] = await db.insert(users).values(insertUser).returning();
     return user;
+  }
+
+  async getMovies(): Promise<Movie[]> {
+    return await db.select().from(movies);
+  }
+
+  async getMovie(id: number): Promise<Movie | undefined> {
+    const [movie] = await db.select().from(movies).where(eq(movies.id, id));
+    return movie;
+  }
+
+  async createMovie(insertMovie: InsertMovie): Promise<Movie> {
+    const [movie] = await db.insert(movies).values(insertMovie).returning();
+    return movie;
   }
 }
 
-export const storage = new MemStorage();
+export const storage = new DatabaseStorage();
