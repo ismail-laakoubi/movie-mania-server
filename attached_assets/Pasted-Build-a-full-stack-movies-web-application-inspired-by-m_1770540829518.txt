@@ -1,0 +1,142 @@
+Build a full-stack movies web application inspired by modern streaming platforms (Netflix-style UI/UX), but DO NOT use the Netflix name, branding, logos, fonts, or copyrighted assets.
+
+The goal is to create a small educational streaming-style website with authentication and movie browsing features, using a clean, cinematic, dark-themed interface.
+
+====================
+TECH STACK
+====================
+
+Frontend:
+- Next.js (App Router)
+- TypeScript
+- Tailwind CSS
+- Responsive design
+
+Backend:
+- Next.js API routes
+
+Database:
+- PostgreSQL
+- Prisma ORM
+
+Authentication:
+- Credentials login (email + password)
+- bcrypt password hashing
+- protected routes
+
+Validation:
+- zod
+
+====================
+CORE FEATURES
+====================
+
+Authentication:
+
+- Register page:
+  - email, username, password
+  - validation + error messages
+
+- Login page:
+  - secure authentication
+  - redirect to movies dashboard after login
+
+Movies Dashboard (protected route):
+
+- Cinematic hero banner at top
+- Movie rows displayed horizontally (streaming style)
+- Each movie card shows:
+  - poster
+  - title
+  - rating
+
+Movie Details Page (protected):
+
+- large poster
+- title + metadata
+- description
+- genre, year, duration, rating
+
+User Profile Page:
+
+- display user info
+- logout button
+
+====================
+DATABASE SCHEMA
+====================
+
+User:
+- id
+- email (unique)
+- username
+- passwordHash
+- createdAt
+
+Movie:
+- id
+- title
+- description
+- genre
+- year
+- duration
+- rating
+- posterUrl
+- createdAt
+
+====================
+SEED DATA
+====================
+
+Create a seed script that inserts at least 10 demo movies with royalty-free poster URLs or placeholders.
+
+====================
+UI / DESIGN STYLE
+====================
+
+- Dark cinematic theme
+- Smooth hover animations
+- Horizontal scrolling movie rows
+- Modern streaming layout
+- Responsive for mobile and desktop
+- Sticky navigation bar
+
+Navbar includes:
+- logo/title (custom fictional streaming name)
+- Movies
+- Profile
+- Logout
+
+====================
+SECURITY
+====================
+
+- Never store plain passwords
+- Protect API routes
+- Session validation
+- Redirect unauthorized users
+
+====================
+DELIVERABLES
+====================
+
+Provide:
+
+- Complete folder/file structure
+- All key code files
+- Prisma schema
+- Seed script
+- Environment example file (.env.example)
+- Step-by-step setup instructions:
+  - install dependencies
+  - database migration
+  - seeding
+  - running dev server
+
+====================
+EXTRA NOTES
+====================
+
+- Do NOT use copyrighted Netflix branding or assets
+- Use placeholder/demo movie data
+- Focus on clean architecture and beginner-friendly structure
